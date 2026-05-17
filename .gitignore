@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (API keys!)
+.env
+
+# Logs with personal trade data
+logs/trades.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

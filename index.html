@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐙 Hydra AutoTrader — Live Signal Scanner</title>
+<meta name="description" content="Real-time crypto trading signal scanner using Smart Money Concepts (SMC) multi-confluence strategy">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo"><span class="logo-icon">🐙</span><span class="logo-text">Hydra<span class="logo-accent">Scanner</span></span></div>
+    <span class="header-badge">GITHUB DEMO</span>
+  </div>
+  <div class="header-center">
+    <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Idle</span></div>
+  </div>
+  <div class="header-right">
+    <div class="balance-display"><span class="balance-label">Symbols</span><span class="balance-value" id="symbolCount">0</span></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="control-group">
+      <button class="btn btn-start" id="btnScan" onclick="startScan()">▶ Scan Now</button>
+      <button class="btn btn-stop" id="btnStop" onclick="stopScan()" disabled>■ Stop</button>
+      <button class="btn btn-scan" onclick="scanOnce()">🔍 Single Scan</button>
+    </div>
+    <div class="control-group">
+      <select id="selHTF" class="cfg-select"><option value="4h" selected>HTF: 4H</option><option value="1d">HTF: 1D</option><option value="1h">HTF: 1H</option></select>
+      <select id="selLTF" class="cfg-select"><option value="1h" selected>LTF: 1H</option><option value="15m">LTF: 15M</option><option value="5m">LTF: 5M</option></select>
+      <select id="selConf" class="cfg-select"><option value="30">Min: 30%</option><option value="50">Min: 50%</option><option value="70" selected>Min: 70%</option></select>
+    </div>
+  </div>
+
+  <!-- Session Bar -->
+  <div class="session-bar">
+    <div class="session-item"><span class="session-label">Scanned</span><span class="session-value" id="sesScanned">0</span></div>
+    <div class="session-divider">|</div>
+    <div class="session-item"><span class="session-label">Signals Found</span><span class="session-value" id="sesSignals">0</span></div>
+    <div class="session-divider">|</div>
+    <div class="session-item"><span class="session-label">Tradeable</span><span class="session-value" id="sesTradeable">0</span></div>
+    <div class="session-divider">|</div>
+    <div class="session-item"><span class="session-label">Last Scan</span><span class="session-value" id="sesTime">—</span></div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="two-col">
+    <!-- LEFT: Coin Selector + Log -->
+    <div class="col-left">
+      <section class="panel" id="coinsPanel">
+        <div class="panel-header"><h2 class="panel-title">🪙 Watchlist</h2><span class="panel-badge" id="coinsBadge">0</span></div>
+        <div class="panel-body">
+          <div class="coin-input-wrap">
+            <input type="text" id="coinInput" class="cfg-input" placeholder="Add symbol (e.g. BTCUSDT)" onkeydown="if(event.key==='Enter')addCoin()">
+            <button class="btn btn-scan" onclick="addCoin()" style="padding:6px 12px;font-size:12px">+ Add</button>
+          </div>
+          <div class="coin-presets">
+            <button class="btn btn-preset" onclick="loadPreset('top')">Top 10</button>
+            <button class="btn btn-preset" onclick="loadPreset('defi')">DeFi</button>
+            <button class="btn btn-preset" onclick="loadPreset('ai')">AI Coins</button>
+            <button class="btn btn-preset" onclick="loadPreset('meme')">Meme</button>
+          </div>
+          <div id="coinTags" class="coin-tags"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <div class="panel-header"><h2 class="panel-title">📡 Signal Feed</h2><span class="panel-badge pulse" id="logBadge">Live</span></div>
+        <div class="panel-body scrollable log-feed" id="logFeed"><div class="empty-state">Add coins and click Scan to begin...</div></div>
+      </section>
+    </div>
+
+    <!-- RIGHT: Signals -->
+    <div class="col-right">
+      <section class="panel" id="signalsPanel">
+        <div class="panel-header"><h2 class="panel-title">🔮 Predictive Signals</h2><span class="panel-badge" id="sigBadge">0</span></div>
+        <div class="panel-body scrollable" id="signalsBody"><div class="empty-state">Signals will appear after scanning...</div></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
